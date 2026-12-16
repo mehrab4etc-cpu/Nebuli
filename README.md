@@ -14,7 +14,7 @@ Open `http://localhost:8000`. For phone installation, deploy over HTTPS, open th
 
 ## Deployment
 
-The GitHub Actions workflow deploys the static app to GitHub Pages whenever changes are pushed to `main`. The repository source stays private; the deployed site is public. GitHub Pages availability for a private repository depends on the account plan and Pages settings. The expected site URL is `https://mehrab4etc-cpu.github.io/Nebuli/`.
+The GitHub Actions workflow deploys the static app to GitHub Pages whenever changes are pushed to `main`, after Pages has been enabled. In repository **Settings → Pages**, choose **GitHub Actions** as the deployment source. The repository source stays private; the deployed site is public. GitHub Pages availability for a private repository depends on the account plan. The expected site URL is `https://mehrab4etc-cpu.github.io/Nebuli/`.
 
 ## Clinical use
 
