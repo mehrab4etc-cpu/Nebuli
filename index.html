@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123c43">
+    <meta name="description" content="Offline paediatric nebulised medicine dose and volume calculator.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Nebuliser dose calculator</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Nebuliser calculator home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Nebuliser calculator</span>
+      </a>
+      <span class="offline-label"><span class="status-dot"></span> Works offline</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">Paediatric reference tool</p>
+        <h1>Calculate a nebuliser dose</h1>
+        <p class="lede">Choose a medicine and protocol to calculate a dose and the corresponding solution volume.</p>
+      </section>
+
+      <aside class="safety-banner" aria-label="Important safety information">
+        <span class="alert-icon" aria-hidden="true">!</span>
+        <div>
+          <strong>Clinical verification required</strong>
+          <p>Protocol details were transcribed from user-supplied material and have not been independently verified. Confirm every dose against your current local formulary and the product label before use. This tool is not a substitute for clinical judgement or prescribing.</p>
+        </div>
+      </aside>
+
+      <div class="layout">
+        <section class="panel calculator" aria-labelledby="calculator-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Dose and volume</p>
+              <h2 id="calculator-title">Patient and medicine</h2>
+            </div>
+            <span class="step-badge">1—4</span>
+          </div>
+          <form id="calculator-form">
+            <fieldset class="age-fields">
+              <legend>Patient age</legend>
+              <div class="age-inputs">
+                <label>
+                  Years
+                  <input id="age-years" name="age-years" type="number" min="0" max="17" step="1" inputmode="numeric" required>
+                </label>
+                <label>
+                  Additional months
+                  <input id="age-months" name="age-months" type="number" min="0" max="11" step="1" inputmode="numeric" required>
+                </label>
+              </div>
+              <p class="field-help">Enter full years and any additional months.</p>
+            </fieldset>
+
+            <label for="weight">Weight <span class="optional">(only needed for weight-based doses)</span></label>
+            <div class="input-with-unit">
+              <input id="weight" name="weight" type="number" min="0.1" max="250" step="0.1" inputmode="decimal" placeholder="Enter weight when requested">
+              <span>kg</span>
+            </div>
+
+            <label for="medicine">Medicine</label>
+            <select id="medicine" name="medicine" required></select>
+
+            <label for="indication">Indication / protocol</label>
+            <select id="indication" name="indication" required></select>
+
+            <label for="concentration">Product concentration</label>
+            <select id="concentration" name="concentration" required></select>
+
+            <div id="dose-entry" class="dose-entry" hidden></div>
+            <button type="submit" class="calculate-button">Calculate volume <span aria-hidden="true">→</span></button>
+          </form>
+
+          <div id="result" class="result" aria-live="polite" aria-atomic="true" hidden></div>
+        </section>
+
+        <aside class="panel protocol-panel">
+          <p class="eyebrow">Selected protocol</p>
+          <h2 id="protocol-title">Choose a medicine</h2>
+          <div id="protocol-detail" class="protocol-detail">
+            <p>Select a medicine, indication and patient age to view the supplied protocol and administration notes.</p>
+          </div>
+          <div class="source-note">
+            <strong>Source note</strong>
+            <p>Based solely on the reference text supplied for this calculator. Source edition, page references and currency were not provided.</p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="reminders" aria-label="Important reminders">
+        <div><span class="reminder-number">01</span><p>Check the medicine, concentration, dose, route and frequency before administration.</p></div>
+        <div><span class="reminder-number">02</span><p>Volume shown is the medicine solution only. Dilution and nebuliser fill volume are not included unless specified.</p></div>
+        <div><span class="reminder-number">03</span><p>Use an appropriate nebuliser and follow local monitoring and administration guidance.</p></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Nebuliser dose calculator</span>
+      <span>For healthcare professional reference — verify locally before use.</span>
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
